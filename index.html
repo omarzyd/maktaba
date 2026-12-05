@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مكتبة الدكتوراه</title>
+  <meta name="description" content="مكتبة مصادر البحث، مربوطة بـ ChatGPT">
+  <meta name="theme-color" content="#0f4c4f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" class="brand-icon" width="44" height="44">
+      <div>
+        <h1>مكتبة الدكتوراه</h1>
+        <p class="tagline">كل مصادرك في مكان واحد، و ChatGPT بيقرأها ويستشهد منها بأرقام الصفحات</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-install" class="btn ghost" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        ثبّتي التطبيق
+      </button>
+      <button id="btn-settings" class="btn ghost icon-only" type="button" aria-label="الإعدادات" title="الإعدادات">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <a id="btn-chatgpt" class="btn primary" href="https://chatgpt.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+        افتحي ChatGPT
+      </a>
+    </div>
+  </header>
+
+  <section id="setup" class="setup" hidden>
+    <div class="card">
+      <h2>أول مرة بس: نوصّل الجهاز ده بالمكتبة</h2>
+      <p>افتحي <b>لينك الإعداد</b> اللي اتبعت لك، أو الصقيه هنا واضغطي «وصّلي».</p>
+      <form id="form-setup" class="inline">
+        <input id="setup-link" dir="ltr" autocomplete="off" placeholder="https://…#setup=…">
+        <button class="btn primary" type="submit">وصّلي</button>
+      </form>
+      <p class="hint">بعدها مش هتحتاجيه تاني على الجهاز ده.</p>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+  <main>
+    <section id="drop" class="card drop" aria-label="إضافة مصادر">
+      <input id="file-input" type="file" multiple hidden
+        accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*">
+      <div class="drop-art" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M14 8h24l12 12v34a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/><path d="M38 8v12h12"/><path d="M32 46V28m0 0-7 7m7-7 7 7"/></svg>
+      </div>
+      <div class="drop-text">
+        <h2>ضيفي مصادر جديدة</h2>
+        <p>اسحبي ملفات البحث هنا، أو <button id="btn-pick" class="linklike" type="button">اختاري من الجهاز</button></p>
+        <p class="hint">PDF أو Word أو صور. ممكن ملفات كتير مرة واحدة، والملفات المتصوّرة (scan) بتتقري بالـ OCR لوحدها.</p>
+      </div>
+    </section>
+
+    <section id="queue" class="queue" aria-live="polite" hidden></section>
+
+    <section class="card library" aria-labelledby="lib-title">
+      <div class="lib-head">
+        <h2 id="lib-title">المصادر <span id="count" class="count"></span></h2>
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" placeholder="دوّري بالعنوان أو المؤلف أو السنة">
+        </div>
+        <div class="seg" role="tablist" aria-label="مكان البحث">
+          <button type="button" role="tab" data-mode="list" aria-selected="true">في القائمة</button>
+          <button type="button" role="tab" data-mode="text" aria-selected="false">جوه النصوص</button>
+        </div>
+      </div>
+      <div id="list" class="list"></div>
+      <div id="hits" class="hits" hidden></div>
+      <div id="empty" class="empty" hidden>
+        <p>لسه مفيش مصادر هنا.</p>
+        <p class="hint">ضيفي أول بحث من فوق، وبعد دقيقة هيبقى ChatGPT قادر يقراه.</p>
+      </div>
+    </section>
+
+    <section class="card prompts" aria-labelledby="prompts-title">
+      <h2 id="prompts-title">أوامر جاهزة لـ ChatGPT</h2>
+      <p class="hint">اختاري أمر واملي الخانة. هيتنسخ لوحده ويفتح ChatGPT: الصقيه (Ctrl + V) واضغطي إرسال.</p>
+      <div id="prompt-grid" class="prompt-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="stats"></span>
+  </footer>
+  </div>
+
+  <dialog id="dlg-edit" class="dialog wide">
+    <form method="dialog" id="form-edit">
+      <header><h3>بيانات المصدر <span id="edit-id" class="sid"></span></h3></header>
+      <div class="grid">
+        <label class="full">العنوان<input name="title" required></label>
+        <label class="full">المؤلفون <small>(كل مؤلف في سطر. بالإنجليزي: Family, Given)</small><textarea name="authors" rows="3"></textarea></label>
+        <label>السنة<input name="year" inputmode="numeric" maxlength="12"></label>
+        <label>النوع
+          <select name="kind">
+            <option value="article">مقال في مجلة</option>
+            <option value="book">كتاب</option>
+            <option value="chapter">فصل في كتاب</option>
+            <option value="thesis">رسالة ماجستير أو دكتوراه</option>
+            <option value="report">تقرير</option>
+            <option value="other">أخرى</option>
+          </select>
+        </label>
+        <label class="full">المجلة أو الكتاب<input name="venue"></label>
+        <label>المجلد<input name="volume"></label>
+        <label>العدد<input name="issue"></label>
+        <label>الصفحات<input name="page_range" placeholder="مثال: 101-120"></label>
+        <label>الناشر أو الجامعة<input name="publisher"></label>
+        <label class="full">DOI
+          <span class="inline">
+            <input name="doi" dir="ltr" placeholder="10.xxxx/xxxx">
+            <button type="button" id="btn-doi" class="btn small">جيبي البيانات</button>
+          </span>
+        </label>
+        <label class="full">الكلمات المفتاحية<input name="keywords"></label>
+        <label class="full">الملخص<textarea name="abstract" rows="4"></textarea></label>
+        <label class="full">ملاحظاتك <small>(ChatGPT بيشوفها كمان)</small><textarea name="notes" rows="2"></textarea></label>
+      </div>
+      <p class="ref-preview" id="ref-preview" dir="auto"></p>
+      <footer>
+        <button value="cancel" class="btn ghost" formnovalidate>إلغاء</button>
+        <button value="save" class="btn primary" id="btn-save">حفظ</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-confirm" class="dialog">
+    <form method="dialog">
+      <header><h3 id="confirm-title">تأكيد</h3></header>
+      <p id="confirm-text"></p>
+      <footer>
+        <button value="cancel" class="btn ghost">لا</button>
+        <button value="ok" class="btn danger" id="confirm-ok">أيوه، امسحي</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-prompt" class="dialog wide">
+    <form method="dialog" id="form-prompt">
+      <header><h3 id="prompt-title"></h3></header>
+      <p class="hint" id="prompt-help"></p>
+      <label id="prompt-topic-wrap" class="full">
+        <span id="prompt-topic-label">الموضوع</span>
+        <textarea id="prompt-topic" rows="2"></textarea>
+      </label>
+      <div id="prompt-sources-wrap" class="pick">
+        <div class="pick-head">
+          <span id="prompt-sources-label">اختاري المصادر</span>
+          <input id="prompt-filter" type="search" placeholder="فلتري">
+        </div>
+        <div id="prompt-sources" class="pick-list"></div>
+      </div>
+      <details class="preview"><summary>شوفي نص الأمر</summary><pre id="prompt-preview" dir="auto"></pre></details>
+      <footer>
+        <button value="cancel" class="btn ghost" formnovalidate>إلغاء</button>
+        <button value="go" class="btn primary">انسخي الأمر وافتحي ChatGPT</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-settings" class="dialog wide">
+    <form method="dialog" id="form-settings">
+      <header><h3>الإعدادات</h3></header>
+      <label class="full">لينك الـ Project بتاع الدكتوراه في ChatGPT
+        <input name="chatgpt_url" dir="ltr" placeholder="https://chatgpt.com/g/…/project">
+        <small>زرار «افتحي ChatGPT» بيفتح الـ Project ده، وكل شات جديد فيه بيشوف المصادر.</small>
+      </label>
+      <label class="full">لينك فولدر «مصادر ChatGPT» على Google Drive
+        <span class="inline">
+          <input name="folder_url" dir="ltr" readonly>
+          <button type="button" id="btn-copy-folder" class="btn small">انسخي</button>
+        </span>
+        <small>ده اللي بيتحط في الـ Project كمصدر (Add sources ← Google Drive). مرة واحدة بس.</small>
+      </label>
+      <div class="settings-row">
+        <a class="btn ghost" id="btn-folder" href="#" target="_blank" rel="noopener">افتحي فولدر المكتبة على Drive</a>
+        <span class="hint" id="settings-info"></span>
+      </div>
+      <footer>
+        <button value="cancel" class="btn ghost" formnovalidate>إلغاء</button>
+        <button value="save" class="btn primary">حفظ</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
